@@ -1376,7 +1376,7 @@ static CommandCost CmdSignalTrackHelper(DoCommandFlags flags, TileIndex tile, Ti
 		if (autofill) {
 			switch (GetTileType(tile)) {
 				case TileType::Railway:
-					signal_ctr += (IsDiagonalTrackdir(trackdir) ? TILE_AXIAL_DISTANCE : TILE_CORNER_DISTANCE);
+					signal_ctr += (IsDiagonalTrackdir(trackdir) ? TILE_AXIAL_DISTANCE : TILE_AXIAL_DISTANCE / 2);
 					break;
 
 				case TileType::Road:
@@ -1409,7 +1409,7 @@ static CommandCost CmdSignalTrackHelper(DoCommandFlags flags, TileIndex tile, Ti
 		} else {
 			if (tile == end_tile) break;
 
-			signal_ctr += (IsDiagonalTrackdir(trackdir) ? TILE_AXIAL_DISTANCE : TILE_CORNER_DISTANCE);
+			signal_ctr += (IsDiagonalTrackdir(trackdir) ? TILE_AXIAL_DISTANCE : TILE_AXIAL_DISTANCE / 2);
 			/* toggle railbit for the non-diagonal tracks (|, -- tracks) */
 
 			tile += ToTileIndexDiff(_trackdelta[trackdir]);
